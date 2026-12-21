@@ -1,0 +1,591 @@
+/* ============================================================
+   历史馆介绍页 —— 样式表（沿用首页配色，自有版式）
+   主色 #07458e / 纸色 #f7f3ea / 鎏金 #b9935a
+   ============================================================ */
+:root {
+  --h-paper: #f7f3ea;
+  --h-paper-deep: #f1ebdd;
+  --h-ink: #1f2d3c;
+  --h-text: #4c5866;
+  --h-gold: #b9935a;
+  --h-gold-light: #d8b77a;
+  --h-serif: "STZhongsong", "Songti SC", "STSong", "SimSun", Georgia, serif;
+}
+
+.history-page {
+  background: var(--h-paper);
+}
+
+.h-wrap {
+  width: min(1180px, 90vw);
+  margin: 0 auto;
+}
+
+/* ---------- 通用标题 ---------- */
+.h-heading {
+  text-align: center;
+  margin-bottom: 56px;
+}
+.h-heading .h-en {
+  font-size: 12px;
+  letter-spacing: 0.35em;
+  color: var(--h-gold);
+  margin-bottom: 10px;
+}
+.h-heading h2 {
+  font-family: var(--h-serif);
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--h-ink);
+  text-indent: 0.2em;
+}
+.h-heading .h-line {
+  display: block;
+  width: 68px;
+  height: 2px;
+  background: var(--h-gold);
+  margin: 18px auto 0;
+  position: relative;
+}
+.h-heading .h-line::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--h-gold);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.h-heading.light h2 { color: #fff; }
+.h-heading.light .h-en { color: var(--h-gold-light); }
+.h-heading .h-desc {
+  margin-top: 18px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: #c9d6e8;
+}
+
+/* ---------- 滚动显现动画 ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(38px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================================
+   首屏横幅
+   ============================================================ */
+.h-hero {
+  position: relative;
+  height: 100vh;
+  min-height: 560px;
+  overflow: hidden;
+  background: #061a30;
+}
+.h-hero-slides {
+  position: absolute;
+  inset: 0;
+}
+.h-hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.h-hero-slide.active { opacity: 1; }
+.h-hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  transition: transform 6.5s ease-out;
+}
+.h-hero-slide.active img { transform: scale(1.06); }
+
+.h-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(4, 20, 40, 0.55) 0%, rgba(4, 20, 40, 0.28) 38%, rgba(4, 20, 40, 0.72) 100%),
+    radial-gradient(ellipse at 50% 45%, rgba(7, 69, 142, 0.12) 0%, rgba(4, 18, 36, 0.35) 100%);
+  pointer-events: none;
+}
+
+.h-hero-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  padding: 80px 20px 0;
+  z-index: 2;
+}
+.h-hero-en {
+  font-size: 13px;
+  letter-spacing: 0.38em;
+  color: var(--h-gold-light);
+  margin-bottom: 22px;
+}
+.h-hero-title {
+  font-family: var(--h-serif);
+  font-size: clamp(48px, 8vw, 100px);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  line-height: 1.15;
+  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.45);
+  animation: heroTitleIn 1.2s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+.h-hero-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 26px 0 22px;
+  animation: heroTitleIn 1.2s cubic-bezier(0.22, 0.8, 0.3, 1) 0.2s both;
+}
+.h-hero-divider i {
+  display: block;
+  width: 78px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--h-gold-light));
+}
+.h-hero-divider i:last-child {
+  background: linear-gradient(90deg, var(--h-gold-light), transparent);
+}
+.h-hero-divider b {
+  font-size: 10px;
+  color: var(--h-gold-light);
+  transform: rotate(45deg);
+  line-height: 1;
+}
+.h-hero-sub {
+  font-size: clamp(15px, 1.7vw, 21px);
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  color: #f1e8d4;
+  animation: heroTitleIn 1.2s cubic-bezier(0.22, 0.8, 0.3, 1) 0.35s both;
+}
+@keyframes heroTitleIn {
+  from { opacity: 0; transform: translateY(34px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.h-hero-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 122px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 3;
+}
+.h-hero-dots button {
+  width: 10px;
+  height: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: width 0.35s ease, background 0.35s ease, border-color 0.35s ease;
+}
+.h-hero-dots button.active {
+  width: 30px;
+  background: var(--h-gold-light);
+  border-color: var(--h-gold-light);
+}
+
+.h-hero-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  letter-spacing: 3px;
+  z-index: 3;
+}
+.h-hero-scroll i {
+  display: block;
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(180deg, var(--h-gold-light), transparent);
+  position: relative;
+  overflow: hidden;
+}
+.h-hero-scroll i::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -14px;
+  width: 1px;
+  height: 14px;
+  background: #fff;
+  animation: scrollDrop 1.8s ease-in-out infinite;
+}
+@keyframes scrollDrop {
+  0%   { top: -14px; }
+  100% { top: 34px; }
+}
+
+/* ============================================================
+   展馆简介
+   ============================================================ */
+.h-intro {
+  background: var(--h-paper);
+  padding: 104px 0 112px;
+  position: relative;
+}
+.h-intro::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(185, 147, 90, 0.5), transparent);
+}
+.h-intro-grid {
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 64px;
+  align-items: center;
+}
+.h-intro-text .lead {
+  font-family: var(--h-serif);
+  font-size: 21px;
+  color: var(--blue);
+  letter-spacing: 1.5px;
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+.h-intro-text p {
+  font-size: 15.5px;
+  line-height: 2.1;
+  color: var(--h-text);
+  margin-bottom: 16px;
+  text-align: justify;
+}
+.h-intro-text blockquote {
+  margin-top: 26px;
+  padding: 4px 0 4px 18px;
+  border-left: 3px solid var(--h-gold);
+  font-family: var(--h-serif);
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: #8f6f3d;
+}
+
+.h-info-card {
+  background: #fff;
+  padding: 34px 32px 30px;
+  border-top: 3px solid var(--blue);
+  box-shadow: 0 20px 44px rgba(20, 40, 70, 0.09);
+}
+.h-info-card h3 {
+  font-family: var(--h-serif);
+  font-size: 20px;
+  letter-spacing: 3px;
+  color: var(--blue);
+  margin-bottom: 16px;
+}
+.h-info-card ul li {
+  display: flex;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px dashed #e6dfd0;
+}
+.h-info-card .k {
+  flex: 0 0 70px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #93794f;
+  padding-top: 1px;
+}
+.h-info-card .v {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #33414f;
+}
+.h-btn {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 11px 28px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 14px;
+  letter-spacing: 2px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+.h-btn:hover {
+  background: var(--blue-soft);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   馆藏珍品
+   ============================================================ */
+.h-relics {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(35, 110, 190, 0.35) 0%, transparent 55%),
+    radial-gradient(ellipse at 88% 92%, rgba(20, 90, 170, 0.3) 0%, transparent 55%),
+    linear-gradient(160deg, #062a58 0%, #07458e 52%, #082f63 100%);
+  padding: 104px 0 112px;
+}
+.h-relic-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 24px;
+}
+.h-relic {
+  grid-column: span 2;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #fbf8f1 0%, #f2ecdf 100%);
+  box-shadow: 0 16px 36px rgba(0, 10, 30, 0.3);
+  overflow: hidden;
+  padding-bottom: 28px;
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+}
+.h-relic.wide { grid-column: span 3; }
+.h-relic:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 26px 52px rgba(0, 10, 30, 0.42);
+}
+.h-relic-no {
+  position: absolute;
+  top: 14px;
+  left: 20px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(7, 69, 142, 0.13);
+  z-index: 2;
+  pointer-events: none;
+}
+.h-relic-img {
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 34px 30px 8px;
+  background: radial-gradient(ellipse at 50% 62%, #ffffff 0%, #f3eddf 78%);
+  border-bottom: 1px solid rgba(160, 130, 80, 0.24);
+  overflow: hidden;
+}
+.h-relic-img img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 16px rgba(45, 28, 10, 0.28));
+  transition: transform 0.6s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.h-relic:hover .h-relic-img img { transform: scale(1.07); }
+.h-relic-body {
+  padding: 24px 26px 0;
+}
+.h-relic.wide .h-relic-body { padding: 24px 34px 0; }
+.h-tag {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #86652f;
+  background: rgba(200, 170, 110, 0.14);
+  border: 1px solid rgba(160, 130, 80, 0.45);
+  padding: 3px 10px;
+  margin-bottom: 12px;
+}
+.h-relic-body h3 {
+  font-family: var(--h-serif);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--h-ink);
+  margin-bottom: 10px;
+}
+.h-relic-body p {
+  font-size: 13.5px;
+  line-height: 1.95;
+  color: #55606c;
+  text-align: justify;
+}
+
+/* ============================================================
+   参观导览
+   ============================================================ */
+.h-guide {
+  background: var(--h-paper);
+  padding: 104px 0 112px;
+}
+.h-guide-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 64px;
+  align-items: center;
+}
+.h-timeline {
+  list-style: none;
+}
+.h-timeline li {
+  position: relative;
+  padding: 0 0 30px 34px;
+  border-left: 2px solid #dcd2be;
+  margin-left: 6px;
+}
+.h-timeline li:last-child {
+  border-left-color: transparent;
+  padding-bottom: 0;
+}
+.h-timeline li::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--h-paper);
+  border: 3px solid var(--h-gold);
+  box-shadow: 0 0 0 4px rgba(185, 147, 90, 0.16);
+}
+.h-era {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--blue);
+  margin-bottom: 4px;
+}
+.h-timeline h4 {
+  font-family: var(--h-serif);
+  font-size: 21px;
+  letter-spacing: 2px;
+  color: var(--h-ink);
+  margin-bottom: 5px;
+}
+.h-timeline p {
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: #5a6470;
+}
+
+.h-map-frame {
+  background: #fff;
+  padding: 14px;
+  border: 1px solid #e8e0cf;
+  box-shadow: 0 22px 48px rgba(20, 40, 70, 0.14);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.h-map-frame img {
+  width: 100%;
+  display: block;
+  transition: transform 0.6s ease;
+}
+.h-map-frame:hover img { transform: scale(1.035); }
+.h-map-tip {
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #8b8f96;
+  margin-top: 14px;
+}
+
+/* 导览图放大查看 */
+.h-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(4, 14, 28, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.h-lightbox.show {
+  opacity: 1;
+  visibility: visible;
+}
+.h-lightbox img {
+  max-width: 88vw;
+  max-height: 82vh;
+  background: #fff;
+  padding: 10px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+.h-lightbox-close {
+  position: absolute;
+  top: 22px;
+  right: 36px;
+  font-size: 42px;
+  line-height: 1;
+  color: #fff;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.h-lightbox-close:hover { color: var(--h-gold-light); }
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media (max-width: 992px) {
+  .h-intro, .h-relics, .h-guide { padding: 80px 0 88px; }
+  .h-heading { margin-bottom: 40px; }
+
+  .h-intro-grid { grid-template-columns: 1fr; gap: 42px; }
+  .h-guide-grid { grid-template-columns: 1fr; gap: 46px; }
+
+  .h-relic-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .h-relic,
+  .h-relic.wide { grid-column: span 2; }
+  .h-relic.wide { grid-column: span 2; }
+
+  .h-map { max-width: 640px; margin: 0 auto; width: 100%; }
+}
+
+@media (max-width: 640px) {
+  .h-hero-title { font-size: 46px; }
+  .h-hero-en { font-size: 10px; letter-spacing: 0.25em; margin-bottom: 16px; }
+  .h-hero-sub { letter-spacing: 0.2em; text-indent: 0.2em; }
+  .h-hero-divider i { width: 48px; }
+  .h-hero-dots { bottom: 112px; }
+
+  .h-intro, .h-relics, .h-guide { padding: 64px 0 72px; }
+  .h-heading { margin-bottom: 32px; }
+
+  .h-intro-text .lead { font-size: 17px; letter-spacing: 0.5px; }
+  .h-intro-text p { font-size: 14.5px; line-height: 2; }
+  .h-intro-text blockquote { font-size: 17px; }
+  .h-info-card { padding: 26px 20px 24px; }
+
+  .h-relic-grid { grid-template-columns: 1fr; gap: 22px; }
+  .h-relic,
+  .h-relic.wide { grid-column: span 1; }
+  .h-relic-img { height: 236px; padding: 26px 22px 6px; }
+  .h-relic-body,
+  .h-relic.wide .h-relic-body { padding: 20px 20px 0; }
+  .h-relic-body h3 { font-size: 20px; }
+
+  .h-timeline li { padding: 0 0 24px 28px; }
+  .h-timeline h4 { font-size: 19px; }
+
+  .h-lightbox img { max-width: 94vw; max-height: 76vh; }
+  .h-lightbox-close { top: 14px; right: 20px; font-size: 36px; }
+}

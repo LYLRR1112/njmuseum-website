@@ -1,0 +1,12 @@
+# Render.com 一键部署配置（Blueprint）
+# 用法：把项目推到 GitHub 后，在 Render 中选择 New + → Blueprint，选中本仓库即可自动创建服务
+services:
+  - type: web
+    name: njmuseum-website
+    runtime: node
+    plan: free
+    buildCommand: "echo no build needed"
+    startCommand: "node server.js"
+    envVars:
+      - key: NODE_VERSION
+        value: 24.14.0

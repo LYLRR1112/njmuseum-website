@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>历史馆 - 南京博物院</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#07458e" />
+  <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/history.css" />
+</head>
+<body class="history-page">
+
+  <!-- ===================== 导航栏（沿用首页白色导航） ===================== -->
+  <nav class="navbar scrolled" id="navbar">
+    <a class="nav-logo" href="index.html">
+      <img class="logo-transparent" src="img/导航栏/透明logo.png" alt="南京博物院" />
+      <img class="logo-color" src="img/导航栏/有颜色logo.png" alt="南京博物院" />
+    </a>
+
+    <div class="nav-menu" id="navMenu">
+      <a class="nav-item" href="index.html"><span class="nav-label">首页</span></a>
+
+      <div class="nav-item">
+        <span class="nav-label">机构</span>
+        <div class="nav-dropdown">
+          <a href="#">关于南博</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">领导成员</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">机构设置</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">南博专家</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">院史编年</a>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <span class="nav-label">参观</span>
+        <div class="nav-dropdown">
+          <a href="#">开放时间</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">导览地图</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">参观须知</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">交通路线</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">最新公告</a>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <span class="nav-label">展览</span>
+        <div class="nav-dropdown">
+          <a href="#">当前展览</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">虚拟展厅</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">展览回顾</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">赴外展览</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">展览交流</a>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <span class="nav-label">教育</span>
+        <div class="nav-dropdown">
+          <a href="#">清溪课堂</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">往期回顾</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">特展活动</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">云端课堂</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">南博研学</a>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <span class="nav-label">服务</span>
+        <div class="nav-dropdown">
+          <a href="#">讲解服务</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">志愿服务</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">餐饮服务</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">文创商店</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">无障碍服务</a>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <span class="nav-label">资讯</span>
+        <div class="nav-dropdown">
+          <a href="#">最新公告</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">南博新闻</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">媒体关注</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">展览预告</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">活动预告</a>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <span class="nav-label">典藏</span>
+        <div class="nav-dropdown">
+          <a href="#">藏品概览</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">数字文物</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">精品文物</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">文物征集</a><img class="sep" src="img/导航栏/选项图标.png" alt="" />
+          <a href="#">保护修复</a>
+        </div>
+      </div>
+
+      <a class="nav-search" href="#" aria-label="搜索">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.6 15.6 L20 20"/></svg>
+      </a>
+
+      <div class="nav-lang" id="navLang">
+        <span class="nav-label">简体中文 <i class="arrow">▾</i></span>
+        <div class="lang-list">
+          <a href="#">简体中文</a>
+          <a href="#">English</a>
+        </div>
+      </div>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ===================== 首屏：历史馆横幅 ===================== -->
+  <header class="h-hero" id="hero">
+    <div class="h-hero-slides" id="heroSlides">
+      <div class="h-hero-slide active"><img src="img/历史馆/banner1.jpg" alt="南京博物院历史馆" /></div>
+      <div class="h-hero-slide"><img src="img/历史馆/banner2.jpg" alt="南京博物院历史馆" /></div>
+      <div class="h-hero-slide"><img src="img/历史馆/banner3.jpg" alt="南京博物院历史馆" /></div>
+    </div>
+    <div class="h-hero-overlay"></div>
+
+    <div class="h-hero-content">
+      <p class="h-hero-en">NANJING MUSEUM &nbsp;·&nbsp; HALL OF HISTORY</p>
+      <h1 class="h-hero-title">历 史 馆</h1>
+      <div class="h-hero-divider"><i></i><b>◆</b><i></i></div>
+      <p class="h-hero-sub">江苏古代文明 · 溯洄五千年</p>
+    </div>
+
+    <div class="h-hero-dots" id="heroDots">
+      <button class="active" data-idx="0" aria-label="第1张"></button>
+      <button data-idx="1" aria-label="第2张"></button>
+      <button data-idx="2" aria-label="第3张"></button>
+    </div>
+
+    <a class="h-hero-scroll" href="#intro">
+      <span>向下滚动</span>
+      <i></i>
+    </a>
+  </header>
+
+  <!-- ===================== 展馆简介 ===================== -->
+  <section class="h-intro" id="intro">
+    <div class="h-wrap">
+      <div class="h-heading reveal">
+        <p class="h-en">ABOUT THE HALL</p>
+        <h2>展馆简介</h2>
+        <span class="h-line"></span>
+      </div>
+
+      <div class="h-intro-grid">
+        <div class="h-intro-text reveal">
+          <p class="lead">江苏地处长江下游，山川秀美，物华天宝，历史源远流长。</p>
+          <p>南京博物院历史馆以「江苏古代文明」为主题，丰富的馆藏文物向您展示了从数十万年前的旧石器时代到唐、宋、元、明、清时期，中国南方典型的水乡文化。</p>
+          <p>展厅依时间顺序铺陈：自史前时期的玉石陶器，经商周秦汉的青铜礼乐、六朝的烟水风雅、隋唐的绚烂气象，直至宋元明清的市井风华，七千年的文明长卷在眼前徐徐展开。</p>
+          <blockquote>「一座博物馆，半部江南史。」</blockquote>
+        </div>
+
+        <aside class="h-info-card reveal">
+          <h3>参观信息</h3>
+          <ul>
+            <li><span class="k">展馆位置</span><span class="v">南京博物院 · 历史馆一、二层</span></li>
+            <li><span class="k">常设展览</span><span class="v">江苏古代文明陈列</span></li>
+            <li><span class="k">建议时长</span><span class="v">约 60 分钟</span></li>
+            <li><span class="k">开放时间</span><span class="v">周二至周日 9:00 - 17:00<br />（16:00 停止入场，周一闭馆）</span></li>
+          </ul>
+          <a class="h-btn" href="#guide">查看参观导览</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 馆藏珍品 ===================== -->
+  <section class="h-relics" id="relics">
+    <div class="h-wrap">
+      <div class="h-heading light reveal">
+        <p class="h-en">TREASURES OF HISTORY</p>
+        <h2>馆藏珍品</h2>
+        <span class="h-line"></span>
+        <p class="h-desc">择取历史馆五件代表性文物，一窥江苏古代文明的吉光片羽。</p>
+      </div>
+
+      <div class="h-relic-grid">
+        <article class="h-relic wide reveal">
+          <span class="h-relic-no">01</span>
+          <div class="h-relic-img">
+            <img src="img/历史馆/神人兽面纹玉琮.png" alt="神人兽面纹玉琮" />
+          </div>
+          <div class="h-relic-body">
+            <span class="h-tag">新石器时代 · 良渚文化</span>
+            <h3>神人兽面纹玉琮</h3>
+            <p>玉琮外方内圆，上下两节分别雕琢神人纹与兽面纹，纹饰细若毫发。它既是沟通天地的礼器，也是良渚先民「天圆地方」宇宙观的实证。</p>
+          </div>
+        </article>
+
+        <article class="h-relic wide reveal">
+          <span class="h-relic-no">02</span>
+          <div class="h-relic-img">
+            <img src="img/历史馆/金缕玉衣.png" alt="金缕玉衣" />
+          </div>
+          <div class="h-relic-body">
+            <span class="h-tag">西汉</span>
+            <h3>金缕玉衣</h3>
+            <p>由数千片玉片以金丝编缀而成，分头罩、上衣、裤筒、手套与鞋套。玉衣是汉代最高等级的殓服，寄托着「玉能寒尸、永保不朽」的观念。</p>
+          </div>
+        </article>
+
+        <article class="h-relic reveal">
+          <span class="h-relic-no">03</span>
+          <div class="h-relic-img">
+            <img src="img/历史馆/大报恩寺琉璃塔拱门.png" alt="大报恩寺琉璃塔拱门" />
+          </div>
+          <div class="h-relic-body">
+            <span class="h-tag">明代 · 永乐</span>
+            <h3>大报恩寺琉璃塔拱门</h3>
+            <p>拱门构件以榫卯拼合，浮雕飞天、龙女、摩羯鱼等纹样，釉色明丽如新，是明初琉璃烧造工艺的巅峰见证。</p>
+          </div>
+        </article>
+
+        <article class="h-relic reveal">
+          <span class="h-relic-no">04</span>
+          <div class="h-relic-img">
+            <img src="img/历史馆/唐代妇女发髻.png" alt="唐代妇女发髻" />
+          </div>
+          <div class="h-relic-body">
+            <span class="h-tag">唐代</span>
+            <h3>唐代妇女发髻</h3>
+            <p>高髻、倭堕髻、双环望仙髻……诸般发式造型丰美、式样各异，再现了盛唐女性雍容自信的审美风尚。</p>
+          </div>
+        </article>
+
+        <article class="h-relic reveal">
+          <span class="h-relic-no">05</span>
+          <div class="h-relic-img">
+            <img src="img/历史馆/三彩陶双鱼瓶.png" alt="三彩陶双鱼瓶" />
+          </div>
+          <div class="h-relic-body">
+            <span class="h-tag">唐代</span>
+            <h3>三彩陶双鱼瓶</h3>
+            <p>瓶身由两条鱼相合而成，鱼目圆睁、鳞纹清晰，黄、绿、白三彩釉色交融流淌，造型生动，寓意「年年有余」。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 参观导览 ===================== -->
+  <section class="h-guide" id="guide">
+    <div class="h-wrap">
+      <div class="h-heading reveal">
+        <p class="h-en">VISIT ROUTE</p>
+        <h2>参观导览</h2>
+        <span class="h-line"></span>
+      </div>
+
+      <div class="h-guide-grid">
+        <ol class="h-timeline reveal">
+          <li>
+            <span class="h-era">史前时期</span>
+            <h4>文明曙光</h4>
+            <p>旧石器时代至新石器时代，玉石器与陶器初绽光华，良渚文化玉器礼制蔚然成风。</p>
+          </li>
+          <li>
+            <span class="h-era">商周时期</span>
+            <h4>青铜礼乐</h4>
+            <p>青铜鼎彝、礼器乐器次第陈列，铭文与纹饰记录着方国林立的江南青铜文明。</p>
+          </li>
+          <li>
+            <span class="h-era">秦汉六朝</span>
+            <h4>江东风雅</h4>
+            <p>汉家陵阙的金玉华章，六朝都城建康的青瓷、书法与魏晋风度交相辉映。</p>
+          </li>
+          <li>
+            <span class="h-era">隋唐宋元</span>
+            <h4>盛世华彩</h4>
+            <p>唐三彩、金银器与宋元瓷器流光溢彩，大运河畔的富庶与风雅跃然眼前。</p>
+          </li>
+          <li>
+            <span class="h-era">明清时期</span>
+            <h4>江南风华</h4>
+            <p>明清织锦、书画与市井长卷，勾勒出江南文脉鼎盛、百工荟萃的繁华图景。</p>
+          </li>
+        </ol>
+
+        <div class="h-map reveal">
+          <div class="h-map-frame">
+            <img id="guideMap" src="img/历史馆/导览图.png" alt="历史馆导览图" />
+          </div>
+          <p class="h-map-tip">历史馆展厅分布导览图 · 点击图片可放大查看</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 导览图放大查看 -->
+  <div class="h-lightbox" id="lightbox">
+    <span class="h-lightbox-close" id="lightboxClose">×</span>
+    <img id="lightboxImg" src="img/历史馆/导览图.png" alt="历史馆导览图" />
+  </div>
+
+  <!-- ===================== 页脚（沿用首页） ===================== -->
+  <footer id="footer">
+    <div class="footer-logo">
+      <img src="img/板块七_页脚/下载.png" alt="南京博物院" />
+    </div>
+    <p class="footer-line">
+      <a href="#">网站地图</a><a href="#">友情链接</a><a href="#">版权声明</a><a href="#">联系我们</a><a href="#">平台自律公约</a>
+    </p>
+    <p class="footer-line">苏ICP备05009726号-10 | 公安备案号32010202010038 | © 2000 - 现在 南京博物院</p>
+    <p class="footer-line">网站建设：江苏未迟数字技术有限公司</p>
+
+    <div class="footer-social">
+      <div class="social-item">
+        <img src="img/板块七_页脚/1.png" alt="微信" />
+        <img class="social-qr" src="img/板块七_页脚/1微信.png" alt="微信二维码" />
+      </div>
+      <div class="social-item">
+        <img src="img/板块七_页脚/2.png" alt="微信公众号" />
+        <img class="social-qr" src="img/板块七_页脚/2微信公众号.png" alt="微信公众号二维码" />
+      </div>
+      <div class="social-item">
+        <img src="img/板块七_页脚/3.png" alt="微信小程序" />
+        <img class="social-qr" src="img/板块七_页脚/3微信小程序.png" alt="微信小程序二维码" />
+      </div>
+      <div class="social-item">
+        <img src="img/板块七_页脚/4.png" alt="小红书" />
+        <img class="social-qr" src="img/板块七_页脚/4小红书.png" alt="小红书二维码" />
+      </div>
+      <div class="social-item">
+        <img src="img/板块七_页脚/5.png" alt="微博" />
+        <img class="social-qr" src="img/板块七_页脚/5微博.png" alt="微博二维码" />
+      </div>
+      <div class="social-item">
+        <img src="img/板块七_页脚/6.png" alt="抖音" />
+        <img class="social-qr" src="img/板块七_页脚/6抖音.png" alt="抖音二维码" />
+      </div>
+      <div class="social-item">
+        <img src="img/板块七_页脚/7.png" alt="B站" />
+        <img class="social-qr" src="img/板块七_页脚/7B站.png" alt="B站二维码" />
+      </div>
+    </div>
+
+    <div class="footer-browser">
+      浏览建议
+      <div class="browser-tips">推荐使用 Chrome / Edge / Firefox / Safari 最新版本浏览器访问本站</div>
+    </div>
+
+    <div class="footer-gov">
+      <img src="img/板块七_页脚/页脚_事业单位.png" alt="事业单位" />
+    </div>
+  </footer>
+
+  <!-- 返回顶部 -->
+  <div class="back-top" id="backTop">
+    <img src="img/返回.png" alt="返回顶部" />
+  </div>
+
+  <script src="js/history.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>

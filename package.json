@@ -1,0 +1,13 @@
+{
+  "name": "njmuseum-website",
+  "version": "1.0.0",
+  "description": "南京博物院网站（首页 + 历史馆 + 馆藏珍品详情）· 静态页面 + Node.js 后端接口",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "private": true
+}

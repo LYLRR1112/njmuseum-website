@@ -1,0 +1,9 @@
+node_modules/
+data/*.db
+data/*.db-*
+data/reservations.json
+.env
+.DS_Store
+Thumbs.db
+
+.trae-html-share-packages/
